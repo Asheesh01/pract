@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: issue-tracker
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: issue-tracker-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: issue-tracker-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: issue-tracker-db
+          property: password
+
+databases:
+  - name: issue-tracker-db
+    databaseName: practic
+    user: root
+    plan: free # Note: Render free tier primarily supports PostgreSQL. 
+               # If MySQL free tier is not available, user might need to use an external DB.
